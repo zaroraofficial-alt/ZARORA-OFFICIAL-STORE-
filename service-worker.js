@@ -1,5 +1,5 @@
-const CACHE_NAME = 'zarora-shell-v2';
-const APP_SHELL = ['./', './manifest.webmanifest', './icons/zarora-icon-v2.svg'];
+const CACHE_NAME = 'zarora-shell-christmas-v3';
+const APP_SHELL = ['./', './manifest.webmanifest', './icons/zarora-icon-v2.svg', './icons/zarora-emblem-christmas.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
