@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "ZARORA — Your Loyal Companion",
+  "short_name": "ZARORA",
+  "description": "Dream · Shop · Belong. Thoughtfully chosen everyday finds.",
+  "lang": "en-IN",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#f6f2ea",
+  "theme_color": "#f6f2ea",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icons/zarora-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
