@@ -1,5 +1,5 @@
-const CACHE_NAME = 'zarora-shell-v1';
-const APP_SHELL = ['./', './manifest.webmanifest', './icons/zarora-icon.svg'];
+const CACHE_NAME = 'zarora-shell-v2';
+const APP_SHELL = ['./', './manifest.webmanifest', './icons/zarora-icon-v2.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
