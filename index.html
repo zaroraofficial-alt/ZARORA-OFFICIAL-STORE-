@@ -347,7 +347,7 @@ function openTrust(){sheet('Customer care',`<p class="notice">For product questi
 
 
 <style>
-#zarora-install-app{position:fixed;left:16px;bottom:18px;z-index:40;display:none;border:1px solid #a88951;background:#211d17;color:#fff;padding:12px 16px;border-radius:999px;font:700 11px Arial,sans-serif;letter-spacing:.08em;box-shadow:0 8px 24px #0002;cursor:pointer}
+#zarora-install-app{position:fixed;left:16px;bottom:18px;z-index:40;display:block;border:1px solid #a88951;background:#211d17;color:#fff;padding:12px 16px;border-radius:999px;font:700 11px Arial,sans-serif;letter-spacing:.08em;box-shadow:0 8px 24px #0002;cursor:pointer}
 @media(max-width:760px){#zarora-install-app{left:10px;bottom:84px;padding:11px 13px}}
 </style>
 <button id="zarora-install-app" type="button" aria-label="Install ZARORA app">↓ INSTALL ZARORA</button>
@@ -359,22 +359,24 @@ function openTrust(){sheet('Customer care',`<p class="notice">For product questi
   window.addEventListener('beforeinstallprompt',function(event){
    event.preventDefault();
    installPrompt=event;
-   installButton.style.display='block';
   });
   installButton.addEventListener('click',async function(){
-   if(!installPrompt)return;
-   installButton.disabled=true;
-   try{
-    installPrompt.prompt();
-    await installPrompt.userChoice;
-   }catch(error){console.warn('ZARORA install prompt unavailable',error)}
-   installPrompt=null;
-   installButton.style.display='none';
-   installButton.disabled=false;
+   if(installPrompt){
+    installButton.disabled=true;
+    try{
+     installPrompt.prompt();
+     await installPrompt.userChoice;
+    }catch(error){console.warn('ZARORA install prompt unavailable',error)}
+    installPrompt=null;
+    installButton.disabled=false;
+    return;
+   }
+   alert('To install ZARORA: open this page in Chrome, tap the three dots (⋮), then choose “Install app” or “Add to Home screen”. If you do not see that option yet, refresh the page and try again.');
   });
   window.addEventListener('appinstalled',function(){
    installPrompt=null;
-   installButton.style.display='none';
+   installButton.textContent='ZARORA INSTALLED';
+   installButton.disabled=true;
   });
  }
  if('serviceWorker' in navigator && location.protocol==='https:'){
