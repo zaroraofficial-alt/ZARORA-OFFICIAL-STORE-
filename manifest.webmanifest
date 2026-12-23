@@ -14,10 +14,10 @@
   "categories": ["shopping", "lifestyle"],
   "icons": [
     {
-      "src": "./icons/zarora-icon.svg",
+      "src": "./icons/zarora-icon-v2.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
