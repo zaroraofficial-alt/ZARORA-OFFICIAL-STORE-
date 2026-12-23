@@ -176,7 +176,6 @@ let cart=db.get('cart',[]).filter(c=>find(c.id)&&c.qty>0),wish=db.get('wish',[])
 const ZONES=[{k:'IN',name:'India',c:['IN']}];
 const COUNTRIES={IN:'India'},zoneOf={IN:'IN'};
 const sh=(x,c=country)=>x&&c==='IN'?[0,0]:null;
-const sh=(x,c=country)=>x&&x.ship&&(x.ship[c]||x.ship['@'+zoneOf[c]]);
 let country=db.get('country','IN'),pendingHash=location.hash;
 /* LANGUAGES (English, Finnish, Swedish). The page text is translated by matching the English text.
    Translations are machine-written: have a native speaker check them before launch. */
@@ -202,7 +201,7 @@ const isLink=()=>false;
 const buyUrl=x=>'';
 const pn=()=>'';
 const buyBtn=x=>`<button class="add" onclick="add(${x.id})">＋ ADD</button>`;
-function prep(x){if(!x._w){x._w=1;x._base=x.price;Object.defineProperty(x,'price',{get(){const l=LOCAL[country];return l&&l.prices[x.id]!=null?l.prices[x.id]:x._base},configurable:true})}if(LOCAL.IN.prices[x.id]!=null)(x.ship=x.ship||{}).IN=[5,9]}
+function prep(x){x.price=Number(x.price)||0;x.ship={IN:[0,0]};}
 items.forEach(prep);
 const avail=x=>!!(country&&sh(x));
 const eta=x=>'confirmed before payment';
@@ -332,18 +331,15 @@ async function deleteProduct(id){
  if(!confirm('Delete this product permanently?'))return;
  try{const r=await fetch(CONFIG.supabaseUrl+'/rest/v1/products?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{apikey:CONFIG.supabaseKey,Authorization:'Bearer '+token,Prefer:'return=minimal'}});if(!r.ok)throw new Error('Could not delete product');toast('Product deleted');await loadProducts();openAdmin()}catch(e){toast(e.message||'Delete failed')}
 }
-function policyPage(which){const content={
- shipping:['Shipping information','Draft for review: ZARORA will display delivery options, shipping fees and estimated delivery windows only after the supplier confirms them for the selected destination. Estimates currently shown in this demo are placeholders and must not be used for real orders.'],
- returns:['Returns & refunds','Draft for review: Before accepting orders, ZARORA must publish the applicable return window, condition requirements, return address, return-shipping responsibility, refund timing and contact method. These terms must match the supplier agreement and the consumer law applicable to the customer. No live returns process is connected in this demo.'],
- privacy:['Privacy notice','Draft for review: Explain what customer information is collected, why it is needed, the lawful basis, who receives it (including suppliers and payment providers), retention period, security measures, international transfers and how customers can exercise their rights. Do not collect customer details until this notice and the required consent/legal basis have been reviewed.'],
- terms:['Terms of sale','Draft for review: Identify the legal seller, business contact details, product prices and taxes, payment process, order acceptance, delivery obligations, cancellation rights, returns, warranty/defect handling, complaint process and governing consumer protections. These terms require legal review before launch.']};const c=content[which]||content.terms;sheet(c[0],`<p style="line-height:1.8">${esc(c[1])}</p><p class="notice">This is a planning placeholder, not a complete legal policy. Replace it with reviewed, business-specific terms before taking payments or customer orders.</p>`)}
+function policyPage(which){sheet('Customer care',`<p class="notice">ZARORA currently accepts order requests only. Product availability, delivery charges, delivery timing, payment instructions and applicable return terms will be confirmed directly before an order is accepted.</p><p>For questions, contact <a href="https://ig.me/m/zarora.official" target="_blank" rel="noopener">ZARORA on Instagram</a>.</p>`)}
+
 render();
 // India is the initial launch market.
 if(country!=='IN'){country='IN';db.set('country','IN');shipBar();render();save()}
 
 
 function openTrust(){sheet('Customer care',`<p class="notice">For product questions and order updates, message ZARORA on Instagram. Include your order number when asking about an order.</p><p><a href="https://ig.me/m/zarora.official" target="_blank" rel="noopener">Message ZARORA on Instagram</a></p>`)}
-</script></script>
+</script>
 
 
 
